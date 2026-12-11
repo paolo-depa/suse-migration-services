@@ -153,6 +153,9 @@ install -D -m 644 systemd/suse-migration-post-mount-system.service \
 install -D -m 644 systemd/suse-migration-setup-host-network.service \
     %{buildroot}%{_unitdir}/suse-migration-setup-host-network.service
 
+install -D -m 644 systemd/suse-migration-wait-bond.service \
+    %{buildroot}%{_unitdir}/suse-migration-wait-bond.service
+
 install -D -m 644 systemd/suse-migration-setup-name-resolver.service \
     %{buildroot}%{_unitdir}/suse-migration-setup-name-resolver.service
 
@@ -267,6 +270,7 @@ install -D -m 755 tools/migrate \
 %{_bindir}/suse-migration-mount-system
 %{_bindir}/suse-migration-post-mount-system
 %{_bindir}/suse-migration-setup-host-network
+%{_bindir}/suse-migration-wait-bond
 %if 0%{?suse_version} >= 1600
 %{_bindir}/suse-migration-setup-container-network
 %endif
@@ -287,6 +291,7 @@ install -D -m 755 tools/migrate \
 %{_unitdir}/suse-migration-mount-system.service
 %{_unitdir}/suse-migration-post-mount-system.service
 %{_unitdir}/suse-migration-setup-host-network.service
+%{_unitdir}/suse-migration-wait-bond.service
 %{_unitdir}/suse-migration-setup-name-resolver.service
 %{_unitdir}/suse-migration-prepare.service
 %{_unitdir}/suse-migration.service

@@ -52,6 +52,7 @@ systemctl enable suse-migration-post-mount-system
 systemctl enable suse-migration-ssh-keys
 systemctl enable suse-migration-pre-checks
 systemctl enable suse-migration-setup-host-network
+systemctl enable suse-migration-wait-bond
 systemctl enable suse-migration-setup-name-resolver
 systemctl enable suse-migration-prepare
 systemctl enable suse-migration

@@ -1,0 +1,12 @@
+[Unit]
+Description=Wait for bond convergence
+After=suse-migration-setup-host-network.service
+Requires=suse-migration-setup-host-network.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/suse-migration-wait-bond
+RemainAfterExit=true
+
+[Install]
+WantedBy=multi-user.target

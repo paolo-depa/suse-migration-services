@@ -1,8 +1,8 @@
 [Unit]
 Description=Prepare For Migration
-After=suse-migration-setup-host-network.service
+After=suse-migration-setup-host-network.service suse-migration-wait-bond.service
 Requisite=suse-migration-mount-system.service suse-migration-setup-host-network.service
-Requires=suse-migration-setup-host-network.service
+Requires=suse-migration-setup-host-network.service suse-migration-wait-bond.service
 
 [Service]
 Type=oneshot
