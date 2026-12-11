@@ -1,6 +1,6 @@
 import io
 from unittest.mock import patch, Mock, MagicMock, call
-from pytest import raises
+from pytest import raises, fixture
 
 from suse_migration_services.units.migrate import MigrateSystem, main
 from suse_migration_services.defaults import Defaults
@@ -9,6 +9,11 @@ from suse_migration_services.exceptions import DistMigrationZypperException
 
 
 class TestMigration(object):
+    @fixture(autouse=True)
+    def no_network_wait(self):
+        with patch('suse_migration_services.units.migrate.wait_for_network'):
+            yield
+
     @patch.object(Defaults, 'get_migration_config_file')
     def setup(self, mock_get_migration_config_file):
         mock_get_migration_config_file.return_value = '../data/migration-config.yml'

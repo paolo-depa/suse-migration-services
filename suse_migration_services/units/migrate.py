@@ -25,6 +25,7 @@ from suse_migration_services.migration_config import MigrationConfig
 from suse_migration_services.defaults import Defaults
 from suse_migration_services.logger import Logger
 from suse_migration_services.zypper import Zypper
+from suse_migration_services.network_check import wait_for_network
 
 from suse_migration_services.exceptions import (
     DistMigrationZypperException,
@@ -68,6 +69,7 @@ class MigrateSystem:
             os.environ['ZYPP_SINGLE_RPMTRANS'] = self.is_single_rpmtrans_requested()
             os.environ['ZYPP_NO_USRMERGE_PROTECT'] = self.is_single_rpmtrans_requested()
 
+            wait_for_network()
             if migration_config.is_zypper_migration_plugin_requested():
                 zypper_call = Zypper.run(
                     [
